@@ -1,0 +1,90 @@
+/*
+ * LandingPagePLM — Smooth Trail Cursor
+ * Additive stylesheet; does not modify existing theme or component styles.
+ */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.plm-custom-cursor,
+    html.plm-custom-cursor body,
+    html.plm-custom-cursor body * {
+        cursor: none !important;
+    }
+
+    .plm-cursor,
+    .plm-cursor-trail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        user-select: none;
+        border-radius: 50%;
+        z-index: 99999;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+        will-change: transform, opacity, width, height;
+    }
+
+    .plm-cursor {
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid var(--accent-bright, #2790b0);
+        background: color-mix(in srgb, var(--accent-bright, #2790b0) 7%, transparent);
+        box-shadow:
+            0 0 8px color-mix(in srgb, var(--accent-bright, #2790b0) 42%, transparent),
+            inset 0 0 7px color-mix(in srgb, var(--accent-bright, #2790b0) 12%, transparent);
+        transition:
+            width 180ms ease,
+            height 180ms ease,
+            border-color 180ms ease,
+            background-color 180ms ease,
+            box-shadow 180ms ease,
+            opacity 120ms ease;
+    }
+
+    .plm-cursor::after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        left: 50%;
+        top: 50%;
+        border-radius: 50%;
+        background: var(--accent-bright, #2790b0);
+        box-shadow: 0 0 9px var(--accent-bright, #2790b0);
+        transform: translate(-50%, -50%);
+    }
+
+    .plm-cursor-trail {
+        width: 10px;
+        height: 10px;
+        background: color-mix(in srgb, var(--accent-bright, #2790b0) 42%, transparent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--accent-bright, #2790b0) 32%, transparent);
+        z-index: 99998;
+        transition: opacity 140ms ease;
+    }
+
+    .plm-cursor.is-hovering {
+        width: 52px;
+        height: 52px;
+        border-color: var(--accent-2, #17b0a7);
+        background: color-mix(in srgb, var(--accent-2, #17b0a7) 11%, transparent);
+        box-shadow:
+            0 0 14px color-mix(in srgb, var(--accent-2, #17b0a7) 48%, transparent),
+            inset 0 0 10px color-mix(in srgb, var(--accent-2, #17b0a7) 15%, transparent);
+    }
+
+    .plm-cursor.is-pressed {
+        width: 27px;
+        height: 27px;
+    }
+
+    .plm-cursor.is-hidden,
+    .plm-cursor-trail.is-hidden {
+        opacity: 0;
+    }
+
+    .plm-cursor.is-visible,
+    .plm-cursor-trail.is-visible {
+        opacity: 1;
+    }
+}
